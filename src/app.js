@@ -107,11 +107,17 @@ function mountShell() {
   app.innerHTML = `
     <div id="topbar-slot"></div>
     <div class="shell">
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
       <aside class="sidebar" id="sidebar-slot"></aside>
       <main class="main" id="main-slot"></main>
     </div>
+    <nav class="mobile-bottom-nav" id="mobile-nav-slot"></nav>
     <div id="overlay-slot"></div>
   `;
+  document.getElementById('sidebar-backdrop')?.addEventListener('click', () => {
+    state.sidebarOpen = false;
+    syncSidebarState(false);
+  });
   buildSidebarOnce();
   updateTopbar();
   syncSidebarState(false);
@@ -173,6 +179,7 @@ function syncSidebarState(ensureVisible = false) {
   const aside = document.getElementById('sidebar-slot');
   if (!aside) return;
   aside.classList.toggle('open', state.sidebarOpen);
+  document.getElementById('sidebar-backdrop')?.classList.toggle('open', state.sidebarOpen);
 
   const doneCount = Object.values(state.completed).filter(Boolean).length;
   const pct = Math.round((doneCount / ALL_CHAPTERS.length) * 100);
@@ -234,13 +241,28 @@ function updateTopbar() {
       </div>
       <div class="topbar-right">
         <button class="search-trigger" id="btn-search">
-          <span>🔍 搜索方法 / 基础检验 / R包</span>
+          <span class="search-label-full">🔍 搜索方法 / 基础检验 / R包</span>
+          <span class="search-label-short" style="display:none;">🔍 搜索</span>
           <span class="kbd">⌘K</span>
         </button>
         ${state.deferredInstallPrompt ? `<button class="btn-primary" id="btn-install" style="padding:6px 10px;font-size:12px;">安装PWA</button>` : ''}
         <button class="icon-btn" id="btn-theme" title="切换深色/浅色主题">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
       </div>
     </header>`;
+
+  const mbSlot = document.getElementById('mobile-nav-slot');
+  if (mbSlot) {
+    mbSlot.innerHTML = `
+      <button class="mb-tab ${state.view === 'home' ? 'active' : ''}" data-mb-nav="home"><span class="mb-ico">🏠</span><span>总览</span></button>
+      <button class="mb-tab ${state.view === 'chapter' ? 'active' : ''}" data-mb-nav="chapter"><span class="mb-ico">📖</span><span>精讲</span></button>
+      <button class="mb-tab ${state.view === 'anatomy' ? 'active' : ''}" data-mb-nav="anatomy"><span class="mb-ico">🔬</span><span>解剖镜</span></button>
+      <button class="mb-tab ${state.view === 'builder' ? 'active' : ''}" data-mb-nav="builder"><span class="mb-ico">🧭</span><span>配图</span></button>
+      <button class="mb-tab ${state.view === 'sandboxes' ? 'active' : ''}" data-mb-nav="sandboxes"><span class="mb-ico">🧪</span><span>实验室</span></button>
+    `;
+    mbSlot.querySelectorAll('[data-mb-nav]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.mbNav));
+    });
+  }
 
   slot.querySelector('#btn-menu')?.addEventListener('click', () => {
     state.sidebarOpen = !state.sidebarOpen;
