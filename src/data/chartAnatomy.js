@@ -310,7 +310,26 @@ export const CHART_ANATOMY = [
     legend: 'Figure 1. Study flowchart of patient screening, exclusions, and final analytical cohort selection.',
     mustHaves: ['初筛总人数', '每条排除标准单独列出精确人数 n（并声明是否互斥）', '最终入组总人数与各暴露/对照分组精确人数', '数学加减 100% 严格闭合'],
     redFlags: ['排除项相加不等于总排除人数', '把“数据缺失排除”笼统一笔带过不列具体哪个核心变量缺失'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 210" class="anatomy-svg">
+      <rect width="640" height="210" fill="#ffffff" rx="8"/>
+      <rect x="195" y="14" width="250" height="34" rx="6" fill="#0d5c63"/><text x="320" y="36" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">初筛脓毒症合并 AKI 住院记录 (N = 7,250)</text>
+      <line x1="320" y1="48" x2="320" y2="128" stroke="#334155" stroke-width="1.8"/>
+      <line x1="320" y1="86" x2="402" y2="86" stroke="#be123c" stroke-width="1.8"/>
+      <rect x="402" y="54" width="224" height="66" rx="6" fill="#ffe4e6" stroke="#be123c"/>
+      <text x="412" y="72" font-size="10.5" font-weight="700" fill="#be123c">排除 (n = 2,450，精确互斥)：</text>
+      <text x="412" y="87" font-size="9.5" fill="#334155">• 重复入 ICU 记录 (n = 1,120)</text>
+      <text x="412" y="100" font-size="9.5" fill="#334155">• 年龄 &lt; 18 岁或妊娠 (n = 310)</text>
+      <text x="412" y="113" font-size="9.5" fill="#334155">• ICU 停留 &lt; 24h 或缺结局 (n = 1,020)</text>
+      <rect x="200" y="128" width="240" height="30" rx="6" fill="#e6f4f4" stroke="#0d5c63"/><text x="320" y="148" font-size="11.5" font-weight="700" fill="#0d5c63" text-anchor="middle">最终纳入分析队列 (N = 4,800)</text>
+      <path d="M260,158 V170 H170 V176 M380,158 V170 H470 V176" fill="none" stroke="#334155" stroke-width="1.5"/>
+      <rect x="75" y="176" width="190" height="24" rx="5" fill="#0d5c63"/><text x="170" y="192" font-size="10.5" fill="#fff" text-anchor="middle">Early Target (n = 2,400)</text>
+      <rect x="375" y="176" width="190" height="24" rx="5" fill="#475569"/><text x="470" y="192" font-size="10.5" fill="#fff" text-anchor="middle">Usual Care (n = 2,400)</text>
+    </svg>`,
+    hotspots: [
+      { x: 50, y: 15, label: '1. 初筛总人群', desc: '明确写出数据库版本与初始检索总记录数，作为减法起点。' },
+      { x: 80, y: 41, label: '2. 逐条精确排除项', desc: '每条排除原因单独列明人数且相加等于总排除数（1120+310+1020=2450）。' },
+      { x: 50, y: 69, label: '3. 闭合分组人数', desc: '最终入组 4800 = 2400 + 2400，数学加减 100% 闭合无出入。' }
+    ]
   },
   {
     id: 'table1_dual',
@@ -321,7 +340,28 @@ export const CHART_ANATOMY = [
     legend: 'Table 1. Baseline characteristics of the Sepsis-AKI cohort before and after propensity score weighting.',
     mustHaves: ['总人群列 + 暴露/对照组列', '正态报 Mean±SD、偏态报 Median [IQR]、分类报 n (%)', 'PSM/IPTW 研究必须展示匹配/加权前后双联 SMD 列', '明确列出缺失值例数(%)或表注说明插补法；NHANES 必须加权'],
     redFlags: ['对右偏指标报 Mean ± SD 且 SD > Mean', 'PSM 匹配后只报 P > 0.05 不报 SMD'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 215" class="anatomy-svg">
+      <rect width="640" height="215" fill="#ffffff" rx="8"/>
+      <line x1="16" y1="22" x2="624" y2="22" stroke="#0f172a" stroke-width="2"/>
+      <g font-size="11" font-weight="700" fill="#0f172a">
+        <text x="20" y="40">Baseline Variable</text><text x="210" y="40">Usual Care</text><text x="305" y="40">Early Target</text>
+        <text x="405" y="40" fill="#d97706">Before SMD</text><text x="495" y="40" fill="#0d5c63">IPTW SMD</text><text x="572" y="40">Missing</text>
+      </g>
+      <line x1="16" y1="48" x2="624" y2="48" stroke="#0f172a" stroke-width="1.2"/>
+      <g font-size="11" fill="#334155">
+        <text x="20" y="72" font-weight="600">Age (yr), Mean ± SD</text><text x="210" y="72">63.9 ± 13.6</text><text x="305" y="72">64.5 ± 14.0</text><text x="418" y="72">0.043</text><text x="505" y="72" fill="#0d5c63" font-weight="700">0.004</text><text x="578" y="72">0.0%</text>
+        <text x="20" y="100" font-weight="600">Male, n (%)</text><text x="210" y="100">1,380 (57.5)</text><text x="305" y="100">1,404 (58.5)</text><text x="418" y="100">0.020</text><text x="505" y="100" fill="#0d5c63" font-weight="700">0.002</text><text x="578" y="100">0.0%</text>
+        <text x="20" y="128" font-weight="600">SOFA, Median [IQR]</text><text x="210" y="128">7 [5–10]</text><text x="305" y="128">9 [7–12]</text><text x="418" y="128" fill="#be123c" font-weight="700">0.420*</text><text x="505" y="128" fill="#0d5c63" font-weight="700">0.018</text><text x="578" y="128">0.4%</text>
+        <text x="20" y="156" font-weight="600">Lactate, Median [IQR]</text><text x="210" y="156">3.1 [1.9–5.2]</text><text x="305" y="156">3.8 [2.4–6.4]</text><text x="418" y="156" fill="#be123c" font-weight="700">0.285*</text><text x="505" y="156" fill="#0d5c63" font-weight="700">0.012</text><text x="578" y="156">6.2%</text>
+      </g>
+      <line x1="16" y1="172" x2="624" y2="172" stroke="#0f172a" stroke-width="2"/>
+      <text x="20" y="194" font-size="10" fill="#64748b">Footnote: Values are mean ± SD, median [IQR], or n (%). |SMD| &lt; 0.10 indicates adequate covariate balance after IPTW.</text>
+    </svg>`,
+    hotspots: [
+      { x: 22, y: 58, label: '1. 正态与偏态分明', desc: '年龄报 Mean±SD，偏态 SOFA 与乳酸报 Median [IQR]，绝不混用。' },
+      { x: 81, y: 60, label: '2. 双联 SMD 列', desc: '直观对比加权前（0.420 失衡）与加权后（0.018 均衡），替代易被样本量误导的 P 值。' },
+      { x: 92, y: 72, label: '3. 缺失率透明披露', desc: '明确列出各变量缺失比例，并在表注注明 MICE 多重插补策略。' }
+    ]
   },
   {
     id: 'table2_seq',
@@ -332,7 +372,27 @@ export const CHART_ANATOMY = [
     legend: 'Table 2. Multivariable associations of early targeted intervention with 28-day mortality across sequentially adjusted models.',
     mustHaves: ['事件数/总人数 (%) 与人时发病密度', 'Crude → Model 1 → Model 2 → Model 3 层级递进列', '每列同时含效应量 (OR/RR/HR)、95% CI 与精确 P 值', '分位数分组必含 P for trend 列；表注明示各模型精确校正协变量'],
     redFlags: ['只放一个黑箱最终模型 OR', '把所有混杂协变量系数当作独立因果效应解读（Table 2 谬误）'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 205" class="anatomy-svg">
+      <rect width="640" height="205" fill="#ffffff" rx="8"/>
+      <line x1="14" y1="20" x2="626" y2="20" stroke="#0f172a" stroke-width="2"/>
+      <g font-size="10.5" font-weight="700" fill="#0f172a">
+        <text x="18" y="38">Exposure</text><text x="145" y="38">Events/N (%)</text><text x="255" y="38">Crude Model</text>
+        <text x="368" y="38">Model 1 (+Demo)</text><text x="492" y="38" fill="#0d5c63">Model 3 (Full Adj.)</text>
+      </g>
+      <line x1="14" y1="46" x2="626" y2="46" stroke="#0f172a" stroke-width="1.2"/>
+      <g font-size="10.5" fill="#334155">
+        <text x="18" y="70" font-weight="600">Usual Care</text><text x="145" y="70">648/2400 (27.0)</text><text x="255" y="70">1.00 (Ref)</text><text x="368" y="70">1.00 (Ref)</text><text x="492" y="70">1.00 (Ref)</text>
+        <text x="18" y="96" font-weight="700" fill="#0d5c63">Early Target (RR)</text><text x="145" y="96">504/2400 (21.0)</text><text x="255" y="96">0.78 (0.70–0.86)</text><text x="368" y="96">0.79 (0.71–0.88)</text><text x="492" y="96" font-weight="700" fill="#0d5c63">0.79 (0.71–0.88)*</text>
+        <text x="18" y="128" font-weight="600">Lactate Q1 → Q4</text><text x="145" y="128">12.4% → 41.2%</text><text x="255" y="128">P trend &lt; 0.001</text><text x="368" y="128">P trend &lt; 0.001</text><text x="492" y="128" font-weight="700" fill="#d97706">P for trend &lt; 0.001</text>
+      </g>
+      <line x1="14" y1="150" x2="626" y2="150" stroke="#0f172a" stroke-width="2"/>
+      <text x="18" y="172" font-size="10" fill="#64748b">Model 1 adjusted for age and sex; Model 3 additionally adjusted for CKD, SOFA, baseline lactate, and ICU center.</text>
+      <text x="18" y="188" font-size="10" fill="#0d5c63">*Modified Poisson regression with robust variance used due to high outcome incidence (24.0%).</text>
+    </svg>`,
+    hotspots: [
+      { x: 84, y: 46, label: '1. 层级递进防黑箱', desc: '从 Crude → Model 1 → Model 3 逐层展示混杂控制后的稳健收敛轨迹。' },
+      { x: 84, y: 63, label: '2. P for trend 趋势检验', desc: '连续暴露切分四分位时，以各组中位数入模算 P for trend。' }
+    ]
   },
   {
     id: 'ps_overlap',
@@ -343,7 +403,22 @@ export const CHART_ANATOMY = [
     legend: 'Supplementary Figure S1. Mirrored propensity score distribution before and after IPTW/matching demonstrating adequate common support.',
     mustHaves: ['上/下镜像展示干预组与对照组 PS 分布（0 至 1）', '阴影/深色区分匹配或加权前后重叠区域', 'IPTW 配套给出稳定权重分布箱线图与有效样本量 ESS'],
     redFlags: ['两组 PS 完全分离无重叠区仍强行外推 IPTW'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 205" class="anatomy-svg">
+      <rect width="640" height="205" fill="#ffffff" rx="8"/>
+      <line x1="56" y1="104" x2="590" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+      <!-- Treated (top) -->
+      <path d="M80,104 C160,100 250,28 365,30 C455,32 510,88 570,104 Z" fill="rgba(13,92,99,0.28)" stroke="#0d5c63" stroke-width="2.2"/>
+      <path d="M120,104 C200,98 280,44 355,46 C430,48 480,92 525,104 Z" fill="rgba(13,92,99,0.45)"/>
+      <!-- Control (bottom mirror) -->
+      <path d="M70,104 C135,112 205,178 305,176 C415,174 480,118 545,104 Z" fill="rgba(217,119,6,0.25)" stroke="#d97706" stroke-width="2.2"/>
+      <path d="M120,104 C200,110 280,164 355,162 C430,160 480,116 525,104 Z" fill="rgba(217,119,6,0.42)"/>
+      <text x="580" y="42" font-size="11" fill="#0d5c63" text-anchor="end" font-weight="700">干预组 PS 分布（深色 = 匹配/重叠区）</text>
+      <text x="580" y="172" font-size="11" fill="#b45309" text-anchor="end" font-weight="700">对照组 PS 镜像分布（共同支撑域充分 ✓）</text>
+      <text x="320" y="196" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Propensity Score (0.0 → 1.0)</text>
+    </svg>`,
+    hotspots: [
+      { x: 52, y: 50, label: '共同支撑域 (Common Support)', desc: '上下两组深色阴影大面积重合，证明满足 Positivity 阳性假定，匹配与加权可信。' }
+    ]
   },
   {
     id: 'win_ratio_plot',
@@ -354,7 +429,29 @@ export const CHART_ANATOMY = [
     legend: 'Figure 3. Hierarchical composite endpoint analysis using the Win Ratio (WR = 1.28, 95% CI 1.15–1.42, P < 0.001), ordered by death > persistent RRT > ICU length of stay.',
     mustHaves: ['按临床严重度从高到低依次列出各层级结局', '分别展示每层级的干预组胜率(%)、对照组胜率(%)与平局率(%)', '汇总总 Win Ratio、95% CI、P 值与 Net Benefit (Win Difference)'],
     redFlags: ['只报总 WR 数值却不拆分各层级贡献，掩盖“死亡无差异仅靠住院天数赢”的真相'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 195" class="anatomy-svg">
+      <rect width="640" height="195" fill="#ffffff" rx="8"/>
+      <text x="320" y="22" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Hierarchical Win Ratio = 1.28 (95% CI 1.15–1.42, P &lt; 0.001)</text>
+      <g font-size="11" fill="#334155">
+        <text x="16" y="60" font-weight="700">1. 28天死亡</text>
+        <rect x="128" y="44" width="146" height="22" fill="#0d5c63"/><text x="201" y="59" fill="#fff" text-anchor="middle" font-size="10.5">胜 22.4%</text>
+        <rect x="274" y="44" width="110" height="22" fill="#d97706"/><text x="329" y="59" fill="#fff" text-anchor="middle" font-size="10.5">负 16.8%</text>
+        <rect x="384" y="44" width="230" height="22" fill="#e2e8f0"/><text x="499" y="59" fill="#475569" text-anchor="middle" font-size="10">平局 60.8% → 下一层</text>
+        <text x="16" y="100" font-weight="700">2. 持续 RRT</text>
+        <rect x="128" y="84" width="116" height="22" fill="#0d5c63"/><text x="186" y="99" fill="#fff" text-anchor="middle" font-size="10.5">胜 17.5%</text>
+        <rect x="244" y="84" width="90" height="22" fill="#d97706"/><text x="289" y="99" fill="#fff" text-anchor="middle" font-size="10.5">负 13.8%</text>
+        <rect x="334" y="84" width="150" height="22" fill="#e2e8f0"/><text x="409" y="99" fill="#475569" text-anchor="middle" font-size="10">平局 29.5% → 第3层</text>
+        <text x="16" y="140" font-weight="700">3. ICU 时长</text>
+        <rect x="128" y="124" width="94" height="22" fill="#0d5c63"/><text x="175" y="139" fill="#fff" text-anchor="middle" font-size="10.5">胜 14.1%</text>
+        <rect x="222" y="124" width="76" height="22" fill="#d97706"/><text x="260" y="139" fill="#fff" text-anchor="middle" font-size="10.5">负 11.6%</text>
+        <rect x="298" y="124" width="40" height="22" fill="#e2e8f0"/><text x="318" y="139" fill="#475569" text-anchor="middle" font-size="9.5">3.8%</text>
+      </g>
+      <text x="320" y="176" font-size="11.5" font-weight="700" fill="#0d5c63" text-anchor="middle">总胜 54.0% vs 总负 42.2% ｜ Net Benefit = +11.8% ｜ WR = 1.28</text>
+    </svg>`,
+    hotspots: [
+      { x: 31, y: 28, label: '1. 最高优先级（死亡）', desc: '先比死亡率：硬终点一票定胜负，且清晰展示死亡层面的净胜贡献。' },
+      { x: 50, y: 88, label: '2. 汇总 WR 与净获益', desc: '必须同时报告总 Win Ratio 与 Net Benefit (+11.8%)。' }
+    ]
   },
   {
     id: 'interaction_mediation',
@@ -365,18 +462,92 @@ export const CHART_ANATOMY = [
     legend: 'Figure 4. Counterfactual causal mediation path diagram showing natural direct effect (NDE), natural indirect effect (NIE), proportion mediated (34.2%), and sensitivity analysis across unmeasured confounding correlation ρ.',
     mustHaves: ['交互主表：2×2 联合暴露 OR/HR + 相乘交互 P + 相加交互 RERI/AP/SI (95% CI)', '中介主图：严格按时间轴画暴露→中介→结局，标注 TE/NDE/NIE/PM 与 Bootstrap 次数', '中介必放附件图：误差相关系数 ρ 敏感性曲线与归零临界值'],
     redFlags: ['横断面同时间测得指标硬做中介分析', '只用 Sobel 检验不做 Bootstrap 与 ρ 未测量混杂敏感性'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 195" class="anatomy-svg">
+      <rect width="640" height="195" fill="#ffffff" rx="8"/>
+      <text x="165" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">A. 反事实因果中介路径图 (Bootstrap 1000)</text>
+      <rect x="18" y="110" width="96" height="30" rx="6" fill="#0d5c63"/><text x="66" y="129" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">早期干预(t1)</text>
+      <rect x="118" y="40" width="104" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="170" y="59" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">IL-6 降幅(t2)</text>
+      <rect x="224" y="110" width="96" height="30" rx="6" fill="#be123c"/><text x="272" y="129" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">28天死亡(t3)</text>
+      <path d="M66,110 L132,70" stroke="#0d5c63" stroke-width="2"/><path d="M208,70 L272,110" stroke="#d97706" stroke-width="2"/>
+      <path d="M114,125 L224,125" stroke="#334155" stroke-width="2"/>
+      <text x="170" y="98" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">NIE 间接效应: 34.2%</text>
+      <text x="170" y="152" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">NDE 直接效应: 65.8%</text>
+      <text x="485" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. 审稿必查：未测量混杂 ρ 敏感性曲线</text>
+      <line x1="365" y1="102" x2="605" y2="102" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <line x1="485" y1="36" x2="485" y2="164" stroke="#cbd5e1"/>
+      <path d="M380,48 Q485,116 595,152" fill="none" stroke="#0d5c63" stroke-width="2.6"/>
+      <circle cx="445" cy="102" r="5" fill="#be123c"/>
+      <text x="445" y="88" font-size="10" fill="#be123c" font-weight="700" text-anchor="middle">归零临界 ρ = -0.28</text>
+      <text x="485" y="182" font-size="10" fill="#475569" text-anchor="middle">残差相关系数 ρ (-0.8 → +0.8)</text>
+    </svg>`,
+    hotspots: [
+      { x: 26, y: 28, label: '1. 严格时间先后 t1→t2→t3', desc: '暴露必须早于中介、中介早于结局，否则横断面因果倒置。' },
+      { x: 70, y: 52, label: '2. 误差相关 ρ 归零临界点', desc: '定量证明需要多强的中介-结局未测量混杂才能把间接效应拉回 0。' }
+    ]
   },
   {
     id: 'shap_suite',
     num: 13,
-    title: 'SHAP 可解释性四联组图 (ML 必放)',
+    title: 'SHAP 可解释性经典四联组图 (含蜂群图 Beeswarm)',
     chapterId: 'ch34',
     placement: 'Main Figure (机器学习预测模型必放主图)',
-    legend: 'Figure 3. SHAP interpretability plots: (A) mean |SHAP| feature importance, (B) beeswarm summary plot, (C) dependence plot showing risk inflection for peak lactate, and (D) individual waterfall explanation.',
-    mustHaves: ['A: 全局平均 |SHAP| 重要性条形图', 'B: 蜂群图（清晰标出色阶 High/Low 特征值与正负风险推力方向）', 'C: 关键连续指标 SHAP 依赖图（标出 SHAP = 0 风险翻转阈值）', 'D: 典型高危与低危患者个体瀑布图（含基线期望值 E[f(x)] 与最终预测值 f(x)）'],
-    redFlags: ['把 SHAP 特征正负贡献误解读为“改变该指标可因果降低死亡率”'],
-    svg: null
+    legend: 'Figure 3. SHAP interpretability plots: (A) beeswarm summary plot showing feature value direction (blue=low, crimson=high) and impact on mortality prediction, and (B) dependence plot highlighting the lactate risk inflection threshold where SHAP crosses zero.',
+    mustHaves: ['A: 全局平均 |SHAP| 重要性排序', 'B: 经典 SHAP 蜂群图（蓝→红渐变色阶标明特征值高低，横轴为 SHAP 正负推力）', 'C: 关键连续指标 SHAP 依赖图（标出 SHAP = 0 风险陡增临床阈值）', 'D: 典型高危与低危单例患者个体瀑布图（含 E[f(x)] 与 f(x)）'],
+    redFlags: ['把 SHAP 特征正负贡献误解读为“改变该特征可因果降低死亡率”', '蜂群图漏掉右侧 High/Low 颜色渐变标尺'],
+    svg: `<svg viewBox="0 0 640 235" class="anatomy-svg">
+      <defs>
+        <linearGradient id="shapGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#e11d48"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="235" fill="#ffffff" rx="8"/>
+      <!-- Panel A: Classic SHAP Beeswarm Summary Plot -->
+      <text x="175" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">A. 经典 SHAP 蜂群图 (Beeswarm Summary)</text>
+      <line x1="185" y1="32" x2="185" y2="195" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <line x1="90" y1="195" x2="310" y2="195" stroke="#334155"/>
+      <g font-size="10.5" fill="#334155" text-anchor="end" font-weight="600">
+        <text x="84" y="56">Peak Lactate</text><text x="84" y="92">SOFA Score</text><text x="84" y="128">Age (yr)</text><text x="84" y="164">Albumin</text>
+      </g>
+      <!-- Beeswarm dots: Row 1 Lactate (low=blue left, high=red right) -->
+      <g>
+        <circle cx="132" cy="52" r="3.2" fill="#2563eb"/><circle cx="145" cy="56" r="3.2" fill="#2563eb"/><circle cx="158" cy="50" r="3.2" fill="#3b82f6"/>
+        <circle cx="170" cy="55" r="3.2" fill="#6366f1"/><circle cx="195" cy="53" r="3.2" fill="#9333ea"/><circle cx="218" cy="49" r="3.2" fill="#c026d3"/>
+        <circle cx="240" cy="56" r="3.2" fill="#db2777"/><circle cx="262" cy="51" r="3.2" fill="#e11d48"/><circle cx="285" cy="54" r="3.2" fill="#be123c"/>
+        <circle cx="298" cy="52" r="3.2" fill="#be123c"/>
+        <!-- Row 2 SOFA -->
+        <circle cx="138" cy="88" r="3.2" fill="#2563eb"/><circle cx="152" cy="92" r="3.2" fill="#3b82f6"/><circle cx="168" cy="87" r="3.2" fill="#6366f1"/>
+        <circle cx="204" cy="91" r="3.2" fill="#9333ea"/><circle cx="228" cy="88" r="3.2" fill="#db2777"/><circle cx="252" cy="92" r="3.2" fill="#e11d48"/><circle cx="274" cy="89" r="3.2" fill="#be123c"/>
+        <!-- Row 3 Age -->
+        <circle cx="150" cy="124" r="3.2" fill="#2563eb"/><circle cx="166" cy="128" r="3.2" fill="#6366f1"/><circle cx="196" cy="125" r="3.2" fill="#9333ea"/>
+        <circle cx="218" cy="127" r="3.2" fill="#db2777"/><circle cx="242" cy="124" r="3.2" fill="#e11d48"/>
+        <!-- Row 4 Albumin (protective: high=red on LEFT, low=blue on RIGHT!) -->
+        <circle cx="128" cy="160" r="3.2" fill="#be123c"/><circle cx="146" cy="164" r="3.2" fill="#e11d48"/><circle cx="164" cy="159" r="3.2" fill="#db2777"/>
+        <circle cx="202" cy="162" r="3.2" fill="#6366f1"/><circle cx="226" cy="160" r="3.2" fill="#3b82f6"/><circle cx="248" cy="164" r="3.2" fill="#2563eb"/>
+      </g>
+      <!-- Colorbar -->
+      <rect x="318" y="42" width="8" height="136" rx="4" fill="url(#shapGrad)"/>
+      <text x="330" y="50" font-size="9" fill="#be123c" font-weight="700">High</text>
+      <text x="330" y="176" font-size="9" fill="#2563eb" font-weight="700">Low</text>
+      <text x="195" y="214" font-size="10" fill="#475569" text-anchor="middle">SHAP value (← 降低风险 ｜ 推高死亡风险 →)</text>
+
+      <!-- Panel B: SHAP Dependence Plot -->
+      <text x="498" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. SHAP 依赖图 (找风险翻转阈值!)</text>
+      <line x1="382" y1="34" x2="382" y2="195" stroke="#334155"/><line x1="382" y1="195" x2="615" y2="195" stroke="#334155"/>
+      <line x1="382" y1="128" x2="615" y2="128" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <line x1="468" y1="34" x2="468" y2="195" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M392,162 Q435,152 468,128 Q525,84 602,48" fill="none" stroke="#be123c" stroke-width="2.4"/>
+      <g fill="#0d5c63" opacity="0.65">
+        <circle cx="402" cy="160" r="3"/><circle cx="425" cy="154" r="3"/><circle cx="448" cy="142" r="3"/><circle cx="468" cy="128" r="4" fill="#d97706"/>
+        <circle cx="496" cy="105" r="3" fill="#be123c"/><circle cx="535" cy="78" r="3" fill="#be123c"/><circle cx="578" cy="56" r="3" fill="#be123c"/>
+      </g>
+      <text x="474" y="48" font-size="9.5" fill="#b45309" font-weight="700">SHAP=0 拐点: 乳酸 ≈ 3.8 mmol/L</text>
+      <text x="498" y="214" font-size="10" fill="#475569" text-anchor="middle">Peak Serum Lactate (mmol/L)</text>
+    </svg>`,
+    hotspots: [
+      { x: 42, y: 23, label: '1. 蜂群图色阶与方向', desc: '红色高乳酸全堆在右侧（强烈推高死亡），而底部白蛋白红色高值在左侧（保护作用），一目了然！' },
+      { x: 51, y: 45, label: '2. High/Low 渐变色条', desc: '蜂群图必备标尺：明确告诉读者蓝点代表特征低值、红点代表特征高值。' },
+      { x: 74, y: 54, label: '3. SHAP = 0 临床拐点', desc: '依赖图精准标出 SHAP 跨过 0 的临界点（如血乳酸 ≈ 3.8 mmol/L），直接转化床旁预警线！' }
+    ]
   },
   {
     id: 'bayes_ridgeline',
@@ -387,7 +558,23 @@ export const CHART_ANATOMY = [
     legend: 'Figure 3. Posterior probability distributions of the odds ratio under neutral, skeptical, and enthusiastic priors. Shaded regions denote posterior probability of any benefit P(OR < 1.0) and clinically important benefit P(OR < 0.85).',
     mustHaves: ['主图并排叠放 Skeptical / Neutral / Enthusiastic 三条后验密度山脊', '填充阴影标出 P(OR < 1.0) 与 P(MCID) 精确百分比及 95% CrI', '附件必放：MCMC 多链迹线图、R̂ < 1.01、Bulk/Tail ESS 及 PPC 后验预测检验图'],
     redFlags: ['仅用单一平坦先验且无 MCMC 收敛与 PPC 证明'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 195" class="anatomy-svg">
+      <rect width="640" height="195" fill="#ffffff" rx="8"/>
+      <line x1="410" y1="18" x2="410" y2="170" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="335" y1="18" x2="335" y2="170" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="415" y="30" font-size="10" font-weight="700" fill="#0f172a">OR = 1.0</text>
+      <text x="330" y="30" font-size="10" font-weight="700" fill="#d97706" text-anchor="end">MCID 0.85</text>
+      <path d="M180,70 C250,70 295,30 335,30 C375,30 420,70 480,70 Z" fill="rgba(71,85,105,0.28)" stroke="#475569" stroke-width="2"/>
+      <text x="20" y="66" font-size="11" font-weight="700" fill="#475569">怀疑性先验</text><text x="498" y="66" font-size="10.5" fill="#475569">P(OR&lt;1) = 94.1%</text>
+      <path d="M150,118 C220,118 265,76 308,76 C350,76 395,118 455,118 Z" fill="rgba(13,92,99,0.28)" stroke="#0d5c63" stroke-width="2.2"/>
+      <text x="20" y="114" font-size="11" font-weight="700" fill="#0d5c63">中立弱先验 ✓</text><text x="498" y="114" font-size="10.5" fill="#0d5c63" font-weight="700">P(OR&lt;1) = 97.8%</text>
+      <path d="M135,164 C205,164 250,122 292,122 C335,122 380,164 438,164 Z" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="2"/>
+      <text x="20" y="160" font-size="11" font-weight="700" fill="#b45309">乐观信息先验</text><text x="498" y="160" font-size="10.5" fill="#b45309">P(OR&lt;1) = 99.2%</text>
+    </svg>`,
+    hotspots: [
+      { x: 48, y: 55, label: '1. 三先验稳健对比', desc: '怀疑性、中立与乐观三先验并排展示，杜绝审稿人质疑先验主观性。' },
+      { x: 64, y: 18, label: '2. 临床获益概率线', desc: 'OR=1.0 与 MCID 0.85 左侧阴影面积直接对应获益后验概率百分比。' }
+    ]
   },
   {
     id: 'jmbayes_dynamic',
@@ -398,6 +585,23 @@ export const CHART_ANATOMY = [
     legend: 'Figure 4. Dynamic individualized survival prediction for a representative ICU patient updated sequentially from Day 1 to Day 5 using Bayesian joint modeling (JMbayes2).',
     mustHaves: ['左半屏：截至界标时刻 t 的真实连续监测散点 + 平滑去噪生理轨迹', '右半屏：垂直界标线右侧的实时动态生存/竞争风险概率曲线 + 95% 可信带', '配套展示不同界标点 t 的时依 tvAUC(t, Δt) 与动态 Brier Score 对比图'],
     redFlags: ['未清晰标注界标时刻 t 与预测视窗 Δt，或评估时泄露了 t 之后的未来化验值'],
-    svg: null
+    svg: `<svg viewBox="0 0 640 195" class="anatomy-svg">
+      <rect width="640" height="195" fill="#ffffff" rx="8"/>
+      <line x1="318" y1="22" x2="318" y2="162" stroke="#be123c" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="318" y="16" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">界标时刻 t = Day 4</text>
+      <line x1="48" y1="154" x2="318" y2="154" stroke="#334155"/>
+      <path d="M68,114 Q190,104 314,56" fill="none" stroke="#d97706" stroke-width="2.6"/>
+      <g fill="#be123c"><circle cx="74" cy="118" r="4"/><circle cx="154" cy="110" r="4"/><circle cx="234" cy="88" r="4"/><circle cx="312" cy="58" r="4.5"/></g>
+      <text x="180" y="42" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">左侧：连续乳酸轨迹与上升斜率</text>
+      <line x1="318" y1="154" x2="600" y2="154" stroke="#334155"/>
+      <path d="M318,44 Q440,68 585,112 L585,146 Q440,104 318,44 Z" fill="rgba(190,18,60,0.16)"/>
+      <path d="M318,44 Q440,86 585,129" fill="none" stroke="#be123c" stroke-width="2.8"/>
+      <text x="462" y="42" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">右侧：实时刷新未来生存概率 (95% CrI)</text>
+      <text x="320" y="180" font-size="10.5" fill="#475569" text-anchor="middle">左侧新化验点每日更新 → 右侧个体化预测带实时刷新！</text>
+    </svg>`,
+    hotspots: [
+      { x: 50, y: 45, label: '1. 界标分割线 t', desc: '明确分隔“已观测历史轨迹”与“未来预测视窗 Δt”，严防未来信息泄露。' },
+      { x: 76, y: 52, label: '2. 动态 95% 可信带', desc: '预测曲线与阴影带随每日新化验斜率变化实时刷新，展示个体不确定度。' }
+    ]
   }
 ];

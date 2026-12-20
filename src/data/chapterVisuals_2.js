@@ -2,14 +2,14 @@
 export const VISUALS_21_40 = {
   ch21: {
     figTitle: '例图 21：IPTW 权重爆炸 vs 重叠加权 (Overlap Weighting) 聚焦临床均势人群直觉图',
-    svg: `<svg viewBox="0 0 640 185" class="inline-fig-svg">
-      <rect width="640" height="185" fill="#ffffff" rx="8"/>
-      <line x1="65" y1="24" x2="65" y2="150" stroke="#334155"/><line x1="65" y1="150" x2="590" y2="150" stroke="#334155"/>
-      <path d="M85,32 Q155,120 330,136 Q505,120 575,32" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="5 3"/>
-      <path d="M85,146 Q210,130 330,52 Q450,130 575,146" fill="rgba(13,92,99,0.22)" stroke="#0d5c63" stroke-width="2.6"/>
-      <text x="145" y="46" font-size="10.5" fill="#be123c" font-weight="700">普通 IPTW：极端 PS 权重冲破天际!</text>
-      <text x="330" y="42" font-size="11" fill="#0d5c63" font-weight="700" text-anchor="middle">Overlap Weighting (OW)：PS≈0.5 均势人群权重最高 ✓</text>
-      <text x="330" y="172" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">倾向性评分 Propensity Score (0.0 → 0.5 临床均势区 → 1.0)</text>
+    svg: `<svg viewBox="0 0 640 200" class="inline-fig-svg">
+      <rect width="640" height="200" fill="#ffffff" rx="8"/>
+      <line x1="65" y1="32" x2="65" y2="162" stroke="#334155"/><line x1="65" y1="162" x2="590" y2="162" stroke="#334155"/>
+      <path d="M85,42 Q155,132 330,148 Q505,132 575,42" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="5 3"/>
+      <path d="M85,158 Q210,142 330,68 Q450,142 575,158" fill="rgba(13,92,99,0.22)" stroke="#0d5c63" stroke-width="2.6"/>
+      <text x="92" y="26" font-size="10.5" fill="#be123c" font-weight="700">虚线 · 普通 IPTW：极端 PS 权重冲破天际!</text>
+      <text x="330" y="56" font-size="11" fill="#0d5c63" font-weight="700" text-anchor="middle">实线 · 重叠加权 (OW)：PS ≈ 0.5 临床均势人群权重最高 ✓</text>
+      <text x="330" y="184" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">倾向性评分 Propensity Score (0.0 → 0.5 临床均势区 → 1.0)</text>
     </svg>`,
     tableTitle: '例表 21：多倾向性评分方法与双重稳健估计一致性对比主表',
     headers: ['混杂控制策略', '目标估计量', '分析样本量 / ESS', '校正 HR (95% CI)', '最大残余 |SMD|'],
@@ -342,19 +342,45 @@ export const VISUALS_21_40 = {
     readingGuide: '开发集与外部验证集 AUC 差值仅 0.010（绝无过拟合！），且显著优于传统 SOFA 评分 0.12 个点！'
   },
   ch34: {
-    figTitle: '例图 34：SHAP 单例高危患者个体瀑布归因图（床旁医生 5 秒看懂为什么该患者死亡风险高达 74%）',
-    svg: `<svg viewBox="0 0 640 185" class="inline-fig-svg">
-      <rect width="640" height="185" fill="#ffffff" rx="8"/>
-      <text x="320" y="20" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Individual Patient SHAP Waterfall: 基线平均风险 24% → 个体最终预测 74%</text>
-      <line x1="210" y1="34" x2="210" y2="158" stroke="#64748b" stroke-dasharray="4 3"/>
-      <g font-size="11" fill="#334155">
-        <text x="18" y="54">血乳酸 = 7.8 mmol/L</text><rect x="210" y="40" width="145" height="18" rx="3" fill="#be123c"/><text x="362" y="53" font-size="10.5" fill="#be123c" font-weight="700">+26% 推高风险</text>
-        <text x="18" y="82">入 ICU SOFA = 13 分</text><rect x="355" y="68" width="110" height="18" rx="3" fill="#be123c"/><text x="472" y="81" font-size="10.5" fill="#be123c" font-weight="700">+19% 推高风险</text>
-        <text x="18" y="110">年龄 = 76 岁</text><rect x="465" y="96" width="60" height="18" rx="3" fill="#d97706"/><text x="532" y="109" font-size="10.5" fill="#b45309" font-weight="700">+10%</text>
-        <text x="18" y="138">白蛋白 = 36 g/L (尚可)</text><rect x="495" y="124" width="30" height="18" rx="3" fill="#0d5c63"/><text x="488" y="137" font-size="10.5" fill="#0d5c63" text-anchor="end" font-weight="700">-5% 保护</text>
+    figTitle: '例图 34：SHAP 经典蜂群图 (Beeswarm) + 单例高危患者个体瀑布归因双联图',
+    svg: `<svg viewBox="0 0 640 220" class="inline-fig-svg">
+      <defs>
+        <linearGradient id="ch34ShapGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#e11d48"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="220" fill="#ffffff" rx="8"/>
+      <!-- Left: Classic SHAP Beeswarm -->
+      <text x="165" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">A. SHAP 经典蜂群图 (全局重要度+方向)</text>
+      <line x1="175" y1="32" x2="175" y2="184" stroke="#64748b" stroke-dasharray="3 3"/>
+      <line x1="88" y1="184" x2="290" y2="184" stroke="#334155"/>
+      <g font-size="10" fill="#334155" text-anchor="end" font-weight="600">
+        <text x="82" y="54">血乳酸峰值</text><text x="82" y="90">SOFA 评分</text><text x="82" y="126">年龄</text><text x="82" y="162">白蛋白(保护)</text>
       </g>
-      <text x="210" y="174" font-size="10" fill="#475569" text-anchor="middle">群体基线 E[f(x)] = 24%</text>
-      <text x="495" y="174" font-size="10.5" fill="#be123c" text-anchor="middle" font-weight="700">最终个体预测 f(x) = 74%</text>
+      <g>
+        <circle cx="122" cy="50" r="3.2" fill="#2563eb"/><circle cx="138" cy="54" r="3.2" fill="#3b82f6"/><circle cx="158" cy="49" r="3.2" fill="#6366f1"/>
+        <circle cx="192" cy="52" r="3.2" fill="#9333ea"/><circle cx="218" cy="49" r="3.2" fill="#db2777"/><circle cx="245" cy="53" r="3.2" fill="#e11d48"/><circle cx="272" cy="50" r="3.2" fill="#be123c"/>
+        <circle cx="132" cy="86" r="3.2" fill="#2563eb"/><circle cx="152" cy="90" r="3.2" fill="#6366f1"/><circle cx="202" cy="87" r="3.2" fill="#c026d3"/>
+        <circle cx="232" cy="90" r="3.2" fill="#e11d48"/><circle cx="256" cy="86" r="3.2" fill="#be123c"/>
+        <circle cx="144" cy="122" r="3.2" fill="#2563eb"/><circle cx="164" cy="126" r="3.2" fill="#6366f1"/><circle cx="198" cy="123" r="3.2" fill="#db2777"/><circle cx="226" cy="122" r="3.2" fill="#e11d48"/>
+        <circle cx="122" cy="158" r="3.2" fill="#be123c"/><circle cx="144" cy="162" r="3.2" fill="#e11d48"/><circle cx="204" cy="158" r="3.2" fill="#3b82f6"/><circle cx="232" cy="162" r="3.2" fill="#2563eb"/>
+      </g>
+      <rect x="296" y="40" width="8" height="130" rx="4" fill="url(#ch34ShapGrad)"/>
+      <text x="308" y="48" font-size="9" fill="#be123c" font-weight="700">High</text>
+      <text x="308" y="168" font-size="9" fill="#2563eb" font-weight="700">Low</text>
+      <text x="188" y="204" font-size="9.5" fill="#475569" text-anchor="middle">SHAP value (← 降低 ｜ 推高死亡风险 →)</text>
+
+      <!-- Right: Individual Patient Waterfall -->
+      <text x="492" y="20" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. 单例高危患者瀑布图 (24% → 74%)</text>
+      <line x1="432" y1="34" x2="432" y2="184" stroke="#64748b" stroke-dasharray="3 3"/>
+      <g font-size="10" fill="#334155">
+        <text x="352" y="56">乳酸=7.8</text><rect x="432" y="44" width="86" height="16" rx="3" fill="#be123c"/><text x="524" y="56" fill="#be123c" font-weight="700">+26%</text>
+        <text x="352" y="90">SOFA=13</text><rect x="518" y="78" width="64" height="16" rx="3" fill="#be123c"/><text x="586" y="90" fill="#be123c" font-weight="700">+19%</text>
+        <text x="352" y="124">年龄=76</text><rect x="582" y="112" width="32" height="16" rx="3" fill="#d97706"/>
+        <text x="352" y="158">白蛋白=36</text><rect x="596" y="146" width="18" height="16" rx="3" fill="#0d5c63"/><text x="590" y="158" fill="#0d5c63" text-anchor="end" font-weight="700">-5%</text>
+      </g>
+      <text x="432" y="204" font-size="9.5" fill="#475569" text-anchor="middle">基线 E[f(x)]=24%</text>
+      <text x="582" y="204" font-size="10" fill="#be123c" text-anchor="middle" font-weight="700">个体预测 f(x)=74%</text>
     </svg>`,
     tableTitle: '例表 34：外部验证集不同概率阈值诊断性能与增量价值（NRI / IDI）标准表',
     headers: ['风险分层 / 增量指标', '敏感度', '特异度', 'PPV / NPV', '临床决策价值'],

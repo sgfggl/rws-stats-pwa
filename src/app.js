@@ -663,18 +663,26 @@ function bindMainEvents(root) {
     renderMain();
   });
 
-  // Anatomy
+  // Anatomy (preserve left .anatomy-list scrollTop!)
   root.querySelectorAll('[data-anatomy]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const listEl = root.querySelector('.anatomy-list');
+      const savedScroll = listEl ? listEl.scrollTop : 0;
       state.anatomyId = btn.dataset.anatomy;
       state.activeHotspotIdx = 0;
       renderMain();
+      const newListEl = document.querySelector('#main-slot .anatomy-list');
+      if (newListEl) newListEl.scrollTop = savedScroll;
     });
   });
   root.querySelectorAll('[data-hotspot]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const listEl = root.querySelector('.anatomy-list');
+      const savedScroll = listEl ? listEl.scrollTop : 0;
       state.activeHotspotIdx = Number(btn.dataset.hotspot);
       renderMain();
+      const newListEl = document.querySelector('#main-slot .anatomy-list');
+      if (newListEl) newListEl.scrollTop = savedScroll;
     });
   });
 
