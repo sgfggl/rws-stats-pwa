@@ -1,0 +1,20 @@
+{
+  "name": "RWS 临床统计实战与发文指南",
+  "short_name": "RWS统计实战",
+  "description": "真实世界临床研究统计学学习与SCI顶刊发文全套图表/检验/R代码离线PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#0d5c63",
+  "orientation": "any",
+  "lang": "zh-CN",
+  "categories": ["education", "medical", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
