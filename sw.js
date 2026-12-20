@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rws-stats-pwa-v3.2';
+const CACHE_NAME = 'rws-stats-pwa-v3.3';
 const CORE_ASSETS = [
   './',
   './index.html',

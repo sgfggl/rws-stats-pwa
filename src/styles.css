@@ -73,8 +73,9 @@ button, input, select { font-family: inherit; }
 }
 .brand {
   display: flex; align-items: center; gap: 9px; cursor: pointer; font-weight: 700;
-  font-size: 15px; color: var(--text); white-space: nowrap;
+  font-size: 15px; color: var(--text); white-space: nowrap; min-width: 0; overflow: hidden;
 }
+.brand > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand img { width: 28px; height: 28px; border-radius: 7px; }
 .brand-sub { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 2px 7px; border-radius: 999px; }
 
@@ -445,12 +446,14 @@ button, input, select { font-family: inherit; }
   .topbar { padding: 0 10px; gap: 6px; }
   .topbar-left { gap: 6px; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; font-size: 16px; }
-  .brand { font-size: 14px; gap: 6px; }
-  .brand img { width: 24px; height: 24px; }
+  .brand { font-size: 13.5px; gap: 6px; }
+  .brand img { width: 24px; height: 24px; flex-shrink: 0; }
   .brand-sub, .topbar-nav, .search-trigger .kbd, .search-label-full { display: none; }
   .search-label-short { display: inline !important; }
-  .search-trigger { padding: 6px 10px; font-size: 12.5px; }
+  .search-trigger { padding: 5px 8px; font-size: 12px; }
+  .topbar-right { gap: 5px; }
   .icon-btn { width: 32px; height: 32px; font-size: 14px; }
+  #btn-install { padding: 5px 8px !important; font-size: 11.5px !important; white-space: nowrap; }
 
   .sidebar {
     transform: translateX(-100%); width: min(84vw, 300px);

@@ -240,12 +240,12 @@ function updateTopbar() {
         </nav>
       </div>
       <div class="topbar-right">
-        <button class="search-trigger" id="btn-search">
+        <button class="search-trigger" id="btn-search" aria-label="全局搜索">
           <span class="search-label-full">🔍 搜索方法 / 基础检验 / R包</span>
-          <span class="search-label-short" style="display:none;">🔍 搜索</span>
+          <span class="search-label-short" style="display:none;">🔍</span>
           <span class="kbd">⌘K</span>
         </button>
-        ${state.deferredInstallPrompt ? `<button class="btn-primary" id="btn-install" style="padding:6px 10px;font-size:12px;">安装PWA</button>` : ''}
+        ${state.deferredInstallPrompt ? `<button class="btn-primary" id="btn-install" style="padding:6px 10px;font-size:12px;">安装</button>` : ''}
         <button class="icon-btn" id="btn-theme" title="切换深色/浅色主题">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
       </div>
     </header>`;
@@ -685,26 +685,28 @@ function bindMainEvents(root) {
     renderMain();
   });
 
-  // Anatomy (preserve left .anatomy-list scrollTop!)
+  // Anatomy (preserve both vertical scrollTop & mobile horizontal scrollLeft!)
   root.querySelectorAll('[data-anatomy]').forEach(btn => {
     btn.addEventListener('click', () => {
       const listEl = root.querySelector('.anatomy-list');
-      const savedScroll = listEl ? listEl.scrollTop : 0;
+      const savedTop = listEl ? listEl.scrollTop : 0;
+      const savedLeft = listEl ? listEl.scrollLeft : 0;
       state.anatomyId = btn.dataset.anatomy;
       state.activeHotspotIdx = 0;
       renderMain();
       const newListEl = document.querySelector('#main-slot .anatomy-list');
-      if (newListEl) newListEl.scrollTop = savedScroll;
+      if (newListEl) { newListEl.scrollTop = savedTop; newListEl.scrollLeft = savedLeft; }
     });
   });
   root.querySelectorAll('[data-hotspot]').forEach(btn => {
     btn.addEventListener('click', () => {
       const listEl = root.querySelector('.anatomy-list');
-      const savedScroll = listEl ? listEl.scrollTop : 0;
+      const savedTop = listEl ? listEl.scrollTop : 0;
+      const savedLeft = listEl ? listEl.scrollLeft : 0;
       state.activeHotspotIdx = Number(btn.dataset.hotspot);
       renderMain();
       const newListEl = document.querySelector('#main-slot .anatomy-list');
-      if (newListEl) newListEl.scrollTop = savedScroll;
+      if (newListEl) { newListEl.scrollTop = savedTop; newListEl.scrollLeft = savedLeft; }
     });
   });
 
