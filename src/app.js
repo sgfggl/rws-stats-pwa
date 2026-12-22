@@ -397,7 +397,7 @@ function renderChapter() {
           </div>` : ''}
       </div>
 
-      <div class="bam-box">💡 ${escapeHtml(ch.intuition.bam)}</div>
+      <div class="bam-box">💡 ${formatRichText(ch.intuition.bam)}</div>
 
       <div class="story-banner">
         <div><span class="story-label">🏥 主线 ICU 队列实战：</span>${escapeHtml(ch.storyline.primary)}</div>

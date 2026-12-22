@@ -33,8 +33,11 @@ export function renderSandboxHTML(sandboxId) {
             <label>每组样本量 n = <strong id="sb-n-val">400</strong>
               <input type="range" id="sb-n" min="40" max="5000" step="20" value="400" />
             </label>
-            <label>真实死亡率绝对降幅 ARR = <strong id="sb-arr-val">4.0%</strong> (MCID = 3.0%)
+            <label>真实死亡率绝对降幅 ARR = <strong id="sb-arr-val">4.0%</strong>
               <input type="range" id="sb-arr" min="0.5" max="10" step="0.5" value="4.0" />
+            </label>
+            <label>预设 MCID 阈值 = <strong id="sb-mcid-val">2.0%</strong> (低负担1-2% / 高创伤3-5%)
+              <input type="range" id="sb-mcid" min="1.0" max="6.0" step="0.5" value="2.0" />
             </label>
           </div>
           <div class="sandbox-output" id="sb-pvalue-out"></div>
@@ -142,10 +145,12 @@ export function initSandboxes(rootEl) {
   // 1. P-value & CI
   const nSlider = rootEl.querySelector('#sb-n');
   const arrSlider = rootEl.querySelector('#sb-arr');
-  if (nSlider && arrSlider) {
+  const mcidSlider = rootEl.querySelector('#sb-mcid');
+  if (nSlider && arrSlider && mcidSlider) {
     const update = () => {
       const n = Number(nSlider.value);
       const arr = Number(arrSlider.value) / 100;
+      const mcidPct = Number(mcidSlider.value);
       const p0 = 0.27;
       const p1 = Math.max(0.02, p0 - arr);
       const se = Math.sqrt((p0 * (1 - p0) + p1 * (1 - p1)) / n);
@@ -155,15 +160,16 @@ export function initSandboxes(rootEl) {
       const ciHi = (arr + 1.96 * se) * 100;
       rootEl.querySelector('#sb-n-val').textContent = n;
       rootEl.querySelector('#sb-arr-val').textContent = (arr * 100).toFixed(1) + '%';
+      rootEl.querySelector('#sb-mcid-val').textContent = mcidPct.toFixed(1) + '%';
 
       const pStr = pval < 0.001 ? 'P < 0.001' : 'P = ' + pval.toFixed(3);
       const sigStat = pval < 0.05;
-      const sigClin = arr * 100 >= 3.0;
+      const sigClin = arr * 100 >= mcidPct;
       let verdict = '';
-      if (sigStat && sigClin) verdict = '✅ 兼具统计学显著性与临床意义（超过 MCID 3.0%）';
-      else if (sigStat && !sigClin) verdict = '⚠️ 统计显著但缺乏临床价值（大样本陷阱：实际降幅低于 MCID 3.0%！）';
-      else if (!sigStat && sigClin) verdict = '⚠️ 效应幅度有临床潜力，但样本量不足导致 95% CI 过宽跨越 0！';
-      else verdict = '❌ 既无统计显著性，也未达到临床最小重要差异。';
+      if (sigStat && sigClin) verdict = `✅ 兼具统计学显著性与临床意义（超过当前预设 MCID ${mcidPct.toFixed(1)}%）`;
+      else if (sigStat && !sigClin) verdict = `⚠️ 统计显著但未达当前预设 MCID ${mcidPct.toFixed(1)}%（若为高创伤/高成本干预，大样本陷阱警示！）`;
+      else if (!sigStat && sigClin) verdict = `⚠️ 效应幅度超过 MCID ${mcidPct.toFixed(1)}% 有临床潜力，但样本量不足导致 95% CI 过宽跨越 0！`;
+      else verdict = `❌ 既无统计显著性，也未达到当前预设临床最小重要差异 (${mcidPct.toFixed(1)}%)。`;
 
       const mapX = v => Math.max(20, Math.min(460, 120 + v * 28));
       rootEl.querySelector('#sb-pvalue-out').innerHTML = `
@@ -175,9 +181,9 @@ export function initSandboxes(rootEl) {
         <svg viewBox="0 0 480 86" class="sb-svg">
           <line x1="20" y1="54" x2="460" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
           <line x1="${mapX(0)}" y1="14" x2="${mapX(0)}" y2="62" stroke="#1e293b" stroke-width="1.5"/>
-          <line x1="${mapX(3)}" y1="14" x2="${mapX(3)}" y2="62" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="${mapX(mcidPct)}" y1="14" x2="${mapX(mcidPct)}" y2="62" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
           <text x="${mapX(0)}" y="76" font-size="10" text-anchor="middle" fill="#334155">无效 0%</text>
-          <text x="${mapX(3)}" y="76" font-size="10" text-anchor="middle" fill="#d97706" font-weight="700">MCID 3%</text>
+          <text x="${mapX(mcidPct)}" y="76" font-size="10" text-anchor="middle" fill="#d97706" font-weight="700">MCID ${mcidPct.toFixed(1)}%</text>
           <line x1="${mapX(ciLo)}" y1="36" x2="${mapX(ciHi)}" y2="36" stroke="#0d5c63" stroke-width="4" stroke-linecap="round"/>
           <circle cx="${mapX(arr * 100)}" cy="36" r="6" fill="#0d5c63"/>
         </svg>
@@ -185,6 +191,7 @@ export function initSandboxes(rootEl) {
     };
     nSlider.addEventListener('input', update);
     arrSlider.addEventListener('input', update);
+    mcidSlider.addEventListener('input', update);
     update();
   }
 
